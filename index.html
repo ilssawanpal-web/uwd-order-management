@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UWD Order Management Dashboard (2026-27)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Chart.js for Dashboard Charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <div id="login-view" class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="logo-badge">UWD</div>
+        <h1>Order Management Portal</h1>
+        <p>Fiscal Year 2026–27 Ledger</p>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter username" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter password" required />
+        </div>
+        <p id="login-error" class="error-msg hidden">Invalid username or password.</p>
+        <button type="submit" class="btn-primary full-width">Sign In</button>
+      </form>
+      <div class="login-footer">
+        <small>Demo credentials: <strong>admin</strong> / <strong>uwd2026</strong> (change in <code>app.js</code>)</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboard-view" class="hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="logo-badge small">UWD</span>
+        <div>
+          <h2>UWD Order Management Dashboard</h2>
+          <span class="subtitle">Work Order &amp; Paper Order Ledger (2026–27)</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="user-display" class="user-pill"></span>
+        <button id="refresh-btn" class="btn-secondary">Refresh Data</button>
+        <button id="logout-btn" class="btn-outline">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Dataset Switcher -->
+      <div class="tabs-bar">
+        <button class="tab-btn active" data-sheet="Work Order">Work Orders</button>
+        <button class="tab-btn" data-sheet="Paper Order">Paper Orders</button>
+        <div class="spacer"></div>
+        <span id="data-status" class="status-badge">Loading...</span>
+      </div>
+
+      <!-- Summary KPI Row -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Total Orders</span>
+          <strong id="kpi-orders" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Total Tendered / Work Value</span>
+          <strong id="kpi-value" class="kpi-value">₹0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Total Expenditure</span>
+          <strong id="kpi-expenditure" class="kpi-value">₹0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Processed / Paid Bills</span>
+          <strong id="kpi-paid" class="kpi-value">0</strong>
+        </div>
+      </section>
+
+      <!-- Charts Row -->
+      <section class="charts-grid">
+        <div class="chart-card">
+          <h3>Top Budget Heads by Value</h3>
+          <canvas id="budgetChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Monthly Value &amp; Order Count Trends</h3>
+          <canvas id="monthlyChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Filters & Search -->
+      <section class="filters-card">
+        <input type="text" id="search-input" placeholder="Search contractor, work description, S.N. / P/O No., or Samarth Ref..." />
+        <select id="filter-contractor"><option value="">All Contractors</option></select>
+        <select id="filter-budget"><option value="">All Budget Heads</option></select>
+        <select id="filter-ee"><option value="">All E.E.</option></select>
+        <select id="filter-ae"><option value="">All A.E.</option></select>
+        <select id="filter-status"><option value="">All Payment Statuses</option></select>
+        <button id="clear-filters" class="btn-secondary">Reset</button>
+      </section>
+
+      <!-- Data Table -->
+      <section class="table-card">
+        <div class="table-header">
+          <h3 id="table-title">Work Order Records</h3>
+          <button id="export-csv" class="btn-secondary">Export Filtered CSV</button>
+        </div>
+        <div class="table-responsive">
+          <table id="orders-table">
+            <thead id="table-head"></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
